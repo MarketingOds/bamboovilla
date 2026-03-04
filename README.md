@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BambuVilla Infratech LLP — Marketing Website
 
-## Getting Started
+A fast, informative marketing site for **BambuVilla Infratech LLP**. Content and contact details are sourced from the [BambooSahiHai profile](https://bamboosahihai.com/place/bambuvilla-infratech-llp/).
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 16** (App Router) — fast, SEO-friendly, static-ready
+- **TypeScript** — type safety
+- **Tailwind CSS v4** — utility-first styling
+- **next/image** — optimized images (Unsplash placeholders; replace with your own or AI-generated assets)
+
+## Requirements
+
+- **Node.js 20+** (required for Next.js 16; use `nvm use 20` or install from [nodejs.org](https://nodejs.org))
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+- **Home** — Hero, services (construction, furniture, décor), CTA
+- **About Us** — Story, mission, “Why bamboo”
+- **Contact** — Form (name, email, phone, message) posting to `/api/contact`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customization
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Logo**: Replace `public/logo.svg` with your final logo.
+- **Favicon**: Replace `src/app/icon.svg` (and optionally add `app/favicon.ico`).
+- **Images**: Swap Unsplash URLs in `src/app/page.tsx`, `about/page.tsx`, and `contact/page.tsx` for your own or AI-generated bamboo/construction images.
+- **Contact form**: In `src/app/api/contact/route.ts`, wire the payload to your email provider (e.g. Resend, SendGrid) or CRM.
 
-## Deploy on Vercel
+## Content Summary
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Pre-fabricated bamboo construction: cottages, gazebos, pergolas, agro-tourism
+- Treated bamboo for strength and durability
+- Bamboo furniture for homes, offices, commercial spaces
+- Handcrafted bamboo home décor: wall panels, partitions, interior elements
+- Natural, functional, sustainable positioning

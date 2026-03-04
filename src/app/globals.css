@@ -1,26 +1,65 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg: #faf9f7;
+  --text: #1c1c1c;
+  --text-muted: #5c5c5c;
+  --primary: #1e5aa8;
+  --primary-hover: #2563eb;
+  --surface: #ebe9e5;
+  --hero-dark: #1a365d;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+section {
+  scroll-margin-top: 5rem;
+}
+
+/* Hero gradient */
+.hero-bg {
+  background: linear-gradient(165deg, #1a365d 0%, #1e3a5f 35%, #234876 70%, #1a365d 100%);
+}
+
+/* Offer strip gradient */
+.gradient-offer {
+  background: linear-gradient(90deg, #1e5aa8 0%, #2563eb 50%, #1e5aa8 100%);
+}
+
+/* Section: subtle warm gradient */
+.gradient-section-warm {
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f7 50%, #f5f3f0 100%);
+}
+
+/* Section: subtle cool gradient (for variety) */
+.gradient-section-soft {
+  background: linear-gradient(180deg, #f8f7f5 0%, #f0eeeb 50%, #faf9f7 100%);
+}
+
+/* CTA / footer gradient */
+.gradient-cta {
+  background: linear-gradient(160deg, #1a365d 0%, #1e3a5f 40%, #234876 80%, #1a365d 100%);
+}
+
+/* Primary button gradient */
+.gradient-btn {
+  background: linear-gradient(180deg, #2563eb 0%, #1e5aa8 100%);
+}
+.gradient-btn:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
 }

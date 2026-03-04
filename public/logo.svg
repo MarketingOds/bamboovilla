@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" fill="none" aria-hidden="true">
   <path d="M8 40V8l4 4 4-4 4 4 4-4 4 4 4-4v32" stroke="#2d5016" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
   <path d="M8 16h24M8 24h24M8 32h24" stroke="#4a7c23" strokeWidth="1.5" strokeLinecap="round" opacity="0.8"/>
-  <text x="48" y="32" fontFamily="system-ui, sans-serif" fontSize="20" fontWeight="700" fill="#1a2f0f">Bamboo</text>
-  <text x="48" y="44" fontFamily="system-ui, sans-serif" fontSize="12" fontWeight="500" fill="#4a7c23">Villa</text>
+  <text x="48" y="32" fontFamily="system-ui, sans-serif" fontSize="18" fontWeight="700" fill="#1a2f0f">BambuVilla</text>
+  <text x="48" y="44" fontFamily="system-ui, sans-serif" fontSize="11" fontWeight="500" fill="#4a7c23">Infratech LLP</text>
 </svg>
