@@ -7,28 +7,37 @@ import { site } from "@/data/site";
 export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
+    const name = (formData.get("name") as string)?.trim() || "";
+    const email = (formData.get("email") as string)?.trim() || "";
+    const phone = (formData.get("phone") as string)?.trim() || "";
+    const message = (formData.get("message") as string)?.trim() || "";
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (res.ok) {
-        setStatus("sent");
-        form.reset();
-      } else {
-        setStatus("error");
-      }
-    } catch {
+    if (!name || !email || !message) {
       setStatus("error");
+      return;
     }
+
+    const whatsappText = [
+      "*New enquiry from BambuVilla website*",
+      "",
+      "*Name:* " + name,
+      "*Email:* " + email,
+      "*Phone:* " + (phone || "—"),
+      "",
+      "*Message:*",
+      message,
+    ].join("\n");
+
+    const url = `https://api.whatsapp.com/send?phone=${site.contact.whatsapp}&text=${encodeURIComponent(whatsappText)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    setStatus("sent");
+    form.reset();
   }
 
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${site.contact.whatsapp}&text=${encodeURIComponent(site.whatsappMessage)}`;
@@ -174,7 +183,7 @@ export default function ContactPage() {
                 />
               </div>
               {status === "sent" && (
-                <p className="text-primary font-medium">Thank you! We’ll be in touch soon.</p>
+                <p className="text-primary font-medium">WhatsApp should open with your message. Tap Send there to reach us. We’ll reply soon!</p>
               )}
               {status === "error" && (
                 <p className="text-red-600 text-sm">Something went wrong. Please try again or contact us on WhatsApp or email.</p>
@@ -184,7 +193,7 @@ export default function ContactPage() {
                 disabled={status === "sending"}
                 className="w-full rounded-full gradient-btn text-white px-6 py-3.5 font-semibold disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition"
               >
-                {status === "sending" ? "Sending…" : "Send Message"}
+                {status === "sending" ? "Opening WhatsApp…" : "Send Message"}
               </button>
             </form>
           </div>

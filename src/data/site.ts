@@ -17,7 +17,7 @@ export const site = {
     phone: "8605476801",
     phoneAlt: "7447317129",
     email: "info@bambuvilla.com",
-    whatsapp: "918605476801",
+    whatsapp: "917020920064",
     address: "Survey no 31, Ghardon Tanda, Tal. Dist. Chhatrapati Sambhajinagar. 431007.",
     state: "Maharashtra",
   },
